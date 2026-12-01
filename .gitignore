@@ -1,0 +1,51 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET - ficheiros de compilação
+[Bb]in/
+[Oo]bj/
+
+# Testes
+TestResults/
+*.trx
+
+# Visual Studio Code
+.vscode/
+
+# Ambientes virtuais Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node.js e Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Ficheiros temporários
+*.tmp
+*.log
+*.cache
+
+# Configurações locais e segredos
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.*.local.json
+secrets.json
+
+# Certificados e chaves privadas
+*.pfx
+*.p12
+*.key
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

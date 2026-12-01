@@ -1,0 +1,6 @@
+@Colherada.API_HostAddress = http://localhost:5047
+
+GET {{Colherada.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

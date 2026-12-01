@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Colherada.API/Colherada.API.csproj" />
+  <Project Path="Colherada.DAL/Colherada.DAL.csproj" />
+  <Project Path="Colherada.Models/Colherada.Models.csproj" />
+  <Project Path="Colherada.Services/Colherada.Services.csproj" />
+  <Project Path="Colherada.Tests/Colherada.Tests.csproj" />
+</Solution>
