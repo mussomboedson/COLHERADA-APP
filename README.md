@@ -1,4 +1,4 @@
-#  COLHERADA
+# COLHERADA
 
 ### Plataforma de partilha e gestão de receitas culinárias
 
@@ -63,6 +63,7 @@ A aplicação contempla também uma área de administração destinada à valida
 - HTML5
 - CSS3
 - Bootstrap 5
+- Bootstrap Icons
 
 ### Testes e controlo de versões
 - xUnit
@@ -72,7 +73,9 @@ A aplicação contempla também uma área de administração destinada à valida
 
 ## 4. Arquitectura da solução
 
-O backend está organizado segundo uma arquitectura em camadas, promovendo a separação de responsabilidades e facilitando a manutenção e evolução da aplicação.
+O COLHERADA adopta uma arquitectura em camadas no backend, promovendo a separação de responsabilidades, a organização do código e a facilidade de manutenção e evolução da aplicação.
+
+A solução integra também um frontend desenvolvido em Angular, responsável pela interface e interacção com os utilizadores.
 
 | Projecto | Responsabilidade |
 |---|---|
@@ -81,10 +84,11 @@ O backend está organizado segundo uma arquitectura em camadas, promovendo a sep
 | Colherada.DAL | Acesso a dados, contexto da base de dados e migrations. |
 | Colherada.Services | Implementação das regras de negócio, serviços, interfaces e DTOs. |
 | Colherada.Tests | Testes automatizados das funcionalidades e regras de negócio. |
-
-O frontend Angular encontra-se actualmente numa pasta independente do repositório do backend.
+| Colherada.Frontend | Aplicação web Angular, componentes, serviços, modelos e navegação. |
 
 ## 5. Estrutura do projecto
+
+O repositório está organizado da seguinte forma:
 
 ```text
 COLHERADA-APP/
@@ -110,6 +114,19 @@ COLHERADA-APP/
 |
 |-- Colherada.Tests/
 |
+|-- Colherada.Frontend/
+|   |-- public/
+|   |-- src/
+|   |   |-- app/
+|   |       |-- components/
+|   |       |-- guards/
+|   |       |-- interceptors/
+|   |       |-- models/
+|   |       |-- services/
+|   |-- angular.json
+|   |-- package.json
+|   |-- package-lock.json
+|
 |-- Colherada.slnx
 |-- .gitignore
 |-- README.md
@@ -122,8 +139,9 @@ Para executar o projecto localmente, são necessários:
 - .NET SDK 10.
 - Microsoft SQL Server.
 - Visual Studio 2026 ou Visual Studio Code.
-- Node.js e npm.
-- Angular CLI.
+- Node.js.
+- npm.
+- Angular CLI (disponível através das dependências do projecto).
 
 ## 7. Execução do backend
 
@@ -143,7 +161,7 @@ cd COLHERADA-APP
 
 Configurar a ligação à base de dados e as definições JWT através da configuração local de desenvolvimento.
 
-Não devem ser publicados ficheiros com palavras-passe, chaves secretas ou outras credenciais.
+As configurações locais e as credenciais não devem ser publicadas no repositório.
 
 ### 7.4. Restaurar as dependências
 
@@ -154,19 +172,19 @@ dotnet restore
 ### 7.5. Compilar a solução
 
 ```bash
-dotnet build
+dotnet build .\Colherada.slnx
 ```
 
 ### 7.6. Executar os testes
 
 ```bash
-dotnet test
+dotnet test .\Colherada.slnx
 ```
 
 ### 7.7. Iniciar a API
 
 ```bash
-dotnet run --project Colherada.API
+dotnet run --project .\Colherada.API\Colherada.API.csproj
 ```
 
 A API está configurada para utilização local através dos seguintes endereços:
@@ -176,18 +194,49 @@ A API está configurada para utilização local através dos seguintes endereço
 
 ## 8. Execução do frontend
 
-O frontend Angular encontra-se num projecto independente, fora da estrutura actualmente publicada neste repositório.
+O frontend Angular encontra-se integrado no mesmo repositório, dentro da pasta `Colherada.Frontend`.
 
-Para executar o frontend, é necessário aceder à respectiva pasta, instalar as dependências e iniciar o servidor de desenvolvimento:
+### 8.1. Aceder à pasta do frontend
+
+A partir da raiz do projecto:
 
 ```bash
-npm install
-ng serve
+cd Colherada.Frontend
+```
+
+### 8.2. Instalar as dependências
+
+```bash
+npm ci
+```
+
+Este comando instala as dependências definidas no ficheiro `package-lock.json`, garantindo maior consistência entre ambientes.
+
+### 8.3. Iniciar o servidor de desenvolvimento
+
+```bash
+npx ng serve
 ```
 
 Por predefinição, a aplicação fica disponível em:
 
 http://localhost:4200
+
+### 8.4. Compilar o frontend
+
+Para gerar a versão de produção:
+
+```bash
+npm run build
+```
+
+Os ficheiros resultantes da compilação são disponibilizados na pasta `dist/`.
+
+### 8.5. Integração com a API
+
+O frontend comunica com a API através de pedidos HTTP.
+
+Para o correcto funcionamento da aplicação, a API deverá estar em execução e o endereço configurado no frontend deverá corresponder ao endereço onde a API se encontra disponível.
 
 ## 9. Testes automatizados
 
@@ -202,14 +251,14 @@ Na última validação efectuada:
 Para executar novamente os testes:
 
 ```bash
-dotnet test
+dotnet test .\Colherada.slnx
 ```
 
 ## 10. Estado do projecto
 
 O COLHERADA encontra-se em desenvolvimento.
 
-As funcionalidades implementadas estão a ser testadas e validadas, com o objectivo de garantir a consistência das regras de negócio, a segurança e a qualidade da aplicação.
+O backend e o frontend estão integrados no mesmo repositório GitHub. As funcionalidades implementadas estão a ser testadas e validadas, com o objectivo de garantir a consistência das regras de negócio, a segurança e a qualidade da aplicação.
 
 ## 11. Autor
 
