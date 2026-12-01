@@ -1,0 +1,25 @@
+/* =========================================
+   COLHERADA - ESTILOS DO FOOTER
+   ========================================= */
+
+.footer-colherada {
+  background-color: var(--colherada-primary-dark);
+  color: white;
+  padding: 40px 0;
+}
+
+.footer-colherada h4 {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.footer-colherada h4 i {
+  color: var(--colherada-secondary);
+  margin-right: 5px;
+}
+
+.footer-colherada p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,413 @@
+<!-- ==========================================
+     COLHERADA - PÁGINA INICIAL
+=========================================== -->
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+
+  <div class="container">
+
+<div class="row align-items-center min-vh-50 py-5">
+
+  <div class="col-lg-6 mb-4 mb-lg-0">
+
+    <span class="badge bg-warning text-dark mb-3 px-3 py-2">
+      <i class="bi bi-stars"></i>
+      A cozinha começa aqui
+    </span>
+
+    <h1 class="display-4 fw-bold mb-4">
+      Descobre sabores.
+      <span class="text-success">
+        Partilha histórias.
+      </span>
+    </h1>
+
+    <p class="lead text-muted mb-4">
+      Descobre novas receitas, partilha os teus pratos
+      favoritos e inspira outras pessoas a cozinhar.
+      Na COLHERADA, cada receita tem uma história.
+    </p>
+
+    <!-- PESQUISA -->
+
+    <div class="search-box bg-white p-2 shadow-sm">
+
+      <div class="input-group">
+
+        <span class="input-group-text bg-white border-0">
+          <i class="bi bi-search text-success fs-5"></i>
+        </span>
+
+        <input
+          type="search"
+          class="form-control border-0 shadow-none"
+          placeholder="Que receita procuras?"
+          aria-label="Pesquisar receitas"
+          [(ngModel)]="termoPesquisa"
+        />
+
+        <button
+          class="btn btn-colherada px-4"
+          type="button"
+          (click)="limparFiltros()">
+
+          Limpar
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="mt-4 text-muted small">
+      <i class="bi bi-check-circle-fill text-success"></i>
+      Receitas partilhadas por uma comunidade de apaixonados
+      pela gastronomia.
+    </div>
+
+  </div>
+
+  <div class="col-lg-6">
+
+    <div class="hero-image-container">
+
+      <img
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+        alt="Prato de comida preparado com ingredientes frescos"
+        class="img-fluid hero-image"
+      />
+
+      <div class="floating-card">
+
+        <i class="bi bi-heart-fill text-danger fs-4"></i>
+
+        <div>
+          <strong>Partilha o teu talento</strong>
+
+          <p class="small text-muted mb-0">
+            A tua cozinha merece ser conhecida.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- ==========================================
+     CATEGORIAS
+=========================================== -->
+
+<section class="py-5" id="categorias">
+
+  <div class="container">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+  <div>
+
+    <span class="text-success fw-semibold">
+      EXPLORA
+    </span>
+
+    <h2 class="fw-bold mt-2">
+      Categorias de receitas
+    </h2>
+
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-outline-success"
+    (click)="limparFiltros()">
+
+    Ver todas
+
+  </button>
+
+</div>
+
+
+<div class="row g-3">
+
+  <!-- PRATOS TRADICIONAIS -->
+
+  <div class="col-6 col-md-4">
+
+    <button
+      type="button"
+      class="category-card w-100"
+      (click)="filtrarPorCategoria('Pratos Tradicionais')">
+
+      <i class="bi bi-egg-fried"></i>
+
+      <h5>Pratos Tradicionais</h5>
+
+    </button>
+
+  </div>
+
+
+  <!-- MASSAS E PASTAS -->
+
+  <div class="col-6 col-md-4">
+
+    <button
+      type="button"
+      class="category-card w-100"
+      (click)="filtrarPorCategoria('Massas e Pastas')">
+
+      <i class="bi bi-clipboard2-check"></i>
+
+      <h5>Massas e Pastas</h5>
+
+    </button>
+
+  </div>
+
+
+  <!-- DOCES E SOBREMESAS -->
+
+  <div class="col-6 col-md-4">
+
+    <button
+      type="button"
+      class="category-card w-100"
+      (click)="filtrarPorCategoria('Doces e Sobremesas')">
+
+      <i class="bi bi-cake2"></i>
+
+      <h5>Doces e Sobremesas</h5>
+
+    </button>
+
+  </div>
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- ==========================================
+     RECEITAS EM DESTAQUE
+=========================================== -->
+
+<section class="py-5 bg-white" id="receitas">
+
+  <div class="container">
+
+<div class="mb-4">
+
+  <span class="text-success fw-semibold">
+    INSPIRA-TE
+  </span>
+
+  <h2 class="fw-bold mt-2">
+    Receitas em destaque
+  </h2>
+
+  <p class="text-muted">
+    Descobre algumas sugestões para a tua próxima refeição.
+  </p>
+
+</div>
+
+
+<!-- CARREGAMENTO -->
+
+<div class="text-center py-5" *ngIf="carregando">
+
+  <div class="spinner-border text-success" role="status">
+
+    <span class="visually-hidden">
+      A carregar...
+    </span>
+
+  </div>
+
+  <p class="text-muted mt-3">
+    Estamos a carregar as receitas...
+  </p>
+
+</div>
+
+
+<!-- ERRO -->
+
+<div class="alert alert-danger" *ngIf="erro">
+
+  <i class="bi bi-exclamation-triangle-fill"></i>
+
+  {{ erro }}
+
+</div>
+
+
+<!-- LISTA DE RECEITAS -->
+
+<div class="row g-4" *ngIf="!carregando && !erro">
+
+  <div
+    class="col-md-6 col-lg-4"
+    *ngFor="let receita of receitasFiltradas">
+
+    <div class="card card-colherada h-100">
+
+      <img
+        [src]="
+          receita.imagemUrl ||
+          (
+            receita.nome.toLowerCase().includes('muamba')
+              ? 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=700&auto=format&fit=crop&q=80'
+              : receita.nome.toLowerCase().includes('calulu')
+                ? 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=700&auto=format&fit=crop&q=80'
+                : 'https://placehold.co/700x450?text=COLHERADA'
+          )
+        "
+        class="card-img-top recipe-image"
+        [alt]="'Imagem ilustrativa de ' + receita.nome"
+      />
+
+      <div class="card-body">
+
+        <span class="badge bg-success mb-2">
+          {{ receita.nomeCategoria }}
+        </span>
+
+        <h5 class="card-title fw-bold">
+          {{ receita.nome }}
+        </h5>
+
+        <p class="card-text text-muted">
+          {{ receita.descricao }}
+        </p>
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <span class="small text-muted">
+
+            <i class="bi bi-clock"></i>
+
+            {{ receita.duracao }} minutos
+
+          </span>
+
+          <span class="small text-muted">
+
+            <i class="bi bi-bar-chart"></i>
+
+            {{
+              receita.dificuldade === 1 ? 'Fácil' :
+              receita.dificuldade === 2 ? 'Média' :
+              receita.dificuldade === 3 ? 'Difícil' :
+              'Não definida'
+            }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="card-footer bg-white border-0 p-3">
+
+        <a
+          [routerLink]="['/receitas', receita.id]"
+          class="btn btn-colherada w-100">
+
+          Ver receita
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- SEM RESULTADOS -->
+
+<div
+  class="text-center py-5"
+  *ngIf="!carregando && !erro && receitasFiltradas.length === 0">
+
+  <i class="bi bi-search text-muted fs-1"></i>
+
+  <p class="text-muted mt-3">
+    Não foram encontradas receitas para os critérios seleccionados.
+  </p>
+
+  <button
+    type="button"
+    class="btn btn-outline-success"
+    (click)="limparFiltros()">
+
+    Limpar pesquisa e filtros
+
+  </button>
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- ==========================================
+     SOBRE A COLHERADA
+=========================================== -->
+
+<section class="py-5" id="sobre">
+
+  <div class="container">
+
+<div class="row align-items-center">
+
+  <div class="col-lg-7">
+
+    <span class="text-success fw-semibold">
+      A NOSSA MISSÃO
+    </span>
+
+    <h2 class="fw-bold mt-3">
+      Mais do que receitas, uma comunidade.
+    </h2>
+
+    <p class="text-muted mt-3">
+      A COLHERADA nasceu para aproximar pessoas através
+      da gastronomia. Queremos criar um espaço onde todos
+      possam descobrir, preparar e partilhar receitas.
+    </p>
+
+    <a href="/registo" class="btn btn-colherada mt-3">
+      Junta-te à comunidade
+    </a>
+
+  </div>
+
+  <div class="col-lg-5 text-center mt-4 mt-lg-0">
+
+    <i
+      class="bi bi-people-fill text-success"
+      style="font-size: 120px;">
+    </i>
+
+  </div>
+
+</div>
+
+  </div>
+
+</section>

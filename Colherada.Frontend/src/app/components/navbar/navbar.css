@@ -1,0 +1,47 @@
+/* Identidade da marca */
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--colherada-primary);
+  letter-spacing: 1px;
+}
+
+.brand-icon {
+  color: var(--colherada-secondary);
+  margin-right: 5px;
+}
+
+/* Opções do menu */
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: var(--colherada-text);
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--colherada-primary);
+}
+
+/* Botão de autenticação */
+
+.navbar .btn {
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 9px 18px;
+}
+
+/* Responsividade */
+
+@media (max-width: 991px) {
+  .navbar-nav {
+    padding: 15px 0;
+  }
+
+  .navbar .d-flex {
+    padding-bottom: 15px;
+  }
+}

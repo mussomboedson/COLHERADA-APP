@@ -1,0 +1,206 @@
+<div class="container py-5">
+
+  <!-- CARREGAMENTO -->
+
+  <div class="text-center py-5" *ngIf="carregando">
+
+<div class="spinner-border text-success" role="status">
+  <span class="visually-hidden">A carregar...</span>
+</div>
+
+<p class="text-muted mt-3">
+  Estamos a carregar a receita...
+</p>
+
+  </div>
+
+  <!-- ERRO -->
+
+  <div class="alert alert-danger" *ngIf="erro">
+
+<i class="bi bi-exclamation-triangle-fill"></i>
+{{ erro }}
+
+<div class="mt-3">
+  <a routerLink="/" class="btn btn-outline-danger">
+    Voltar à página inicial
+  </a>
+</div>
+
+  </div>
+
+  <!-- DETALHES DA RECEITA -->
+
+  <div *ngIf="!carregando && !erro && receita">
+
+<!-- CABEÇALHO -->
+
+<div class="mb-4">
+
+  <a routerLink="/" class="text-success text-decoration-none">
+    <i class="bi bi-arrow-left"></i>
+    Voltar às receitas
+  </a>
+
+  <span class="badge bg-success ms-3">
+    {{ receita.nomeCategoria }}
+  </span>
+
+  <h1 class="fw-bold mt-3">
+    {{ receita.nome }}
+  </h1>
+
+  <p class="text-muted">
+    {{ receita.descricao }}
+  </p>
+
+</div>
+
+
+<!-- IMAGEM E INFORMAÇÕES -->
+
+<div class="row g-4 mb-5">
+
+  <div class="col-lg-7">
+
+    <img
+      [src]="receita.imagemUrl || 'https://placehold.co/900x600?text=COLHERADA'"
+      [alt]="'Imagem ilustrativa de ' + receita.nome"
+      class="img-fluid detalhe-imagem"
+    />
+
+  </div>
+
+  <div class="col-lg-5">
+
+    <div class="card border-0 shadow-sm h-100">
+
+      <div class="card-body p-4">
+
+        <h4 class="fw-bold mb-4">
+          Informações da receita
+        </h4>
+
+        <div class="mb-4">
+
+          <i class="bi bi-clock text-success fs-4"></i>
+
+          <strong class="ms-2">Tempo de preparação</strong>
+
+          <p class="text-muted ms-4 mb-0">
+            {{ receita.duracao }} minutos
+          </p>
+
+        </div>
+
+        <div class="mb-4">
+
+          <i class="bi bi-bar-chart text-success fs-4"></i>
+
+          <strong class="ms-2">Dificuldade</strong>
+
+          <p class="text-muted ms-4 mb-0">
+            {{
+              receita.dificuldade === 1 ? 'Fácil' :
+              receita.dificuldade === 2 ? 'Média' :
+              receita.dificuldade === 3 ? 'Difícil' :
+              'Não definida'
+            }}
+          </p>
+
+        </div>
+
+        <div>
+
+          <i class="bi bi-basket text-success fs-4"></i>
+
+          <strong class="ms-2">Total de ingredientes</strong>
+
+          <p class="text-muted ms-4 mb-0">
+            {{ receita.ingredientes.length }} ingredientes
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- INGREDIENTES -->
+
+<div class="row g-4">
+
+  <div class="col-lg-5">
+
+    <div class="card border-0 shadow-sm h-100">
+
+      <div class="card-body p-4">
+
+        <h3 class="fw-bold mb-4">
+          <i class="bi bi-basket text-success"></i>
+          Ingredientes
+        </h3>
+
+        <div
+          class="ingredient-item py-3 border-bottom"
+          *ngFor="let ingrediente of receita.ingredientes">
+
+          <i class="bi bi-check-circle-fill text-success me-2"></i>
+
+          {{ ingrediente.nomeIngrediente }}
+
+          <span class="float-end text-muted">
+            {{ ingrediente.quantidade }}
+            {{ obterNomeUnidade(ingrediente.unidade) }}
+          </span>
+
+        </div>
+
+        <p
+          class="text-muted mt-3"
+          *ngIf="receita.ingredientes.length === 0">
+
+          Não existem ingredientes registados.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MODO DE PREPARAÇÃO -->
+
+  <div class="col-lg-7">
+
+    <div class="card border-0 shadow-sm h-100">
+
+      <div class="card-body p-4">
+
+        <h3 class="fw-bold mb-4">
+          <i class="bi bi-journal-text text-success"></i>
+          Modo de preparação
+        </h3>
+
+        <p class="preparacao-texto">
+          {{ receita.modoPreparacao }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+
+</div>

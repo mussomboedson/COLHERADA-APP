@@ -1,0 +1,111 @@
+<section class="login-section">
+  <div class="container">
+
+    <div class="row justify-content-center">
+
+      <div class="col-12 col-md-8 col-lg-5">
+
+        <div class="login-card">
+
+          <div class="text-center mb-4">
+
+            <i class="bi bi-person-circle login-icon"></i>
+
+            <h2 class="fw-bold mt-3">
+              Bem-vindo de volta!
+            </h2>
+
+            <p class="text-muted">
+              Inicia sessão para continuares no COLHERADA.
+            </p>
+
+          </div>
+
+          <!-- Mensagem de erro -->
+          <div
+            *ngIf="mensagemErro"
+            class="alert alert-danger"
+            role="alert">
+
+            {{ mensagemErro }}
+
+          </div>
+
+          <!-- Formulário -->
+          <form (ngSubmit)="iniciarSessao()" #formLogin="ngForm">
+
+            <!-- Email -->
+            <div class="mb-3">
+
+              <label for="email" class="form-label">
+                Endereço de email
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="exemplo@email.com"
+                [(ngModel)]="dados.email"
+                required
+                email>
+
+            </div>
+
+            <!-- Palavra-passe -->
+            <div class="mb-4">
+
+              <label for="palavraPasse" class="form-label">
+                Palavra-passe
+              </label>
+
+              <input
+                type="password"
+                id="palavraPasse"
+                name="palavraPasse"
+                class="form-control"
+                placeholder="Introduza a sua palavra-passe"
+                [(ngModel)]="dados.palavraPasse"
+                required>
+
+            </div>
+
+            <!-- Botão -->
+            <button
+              type="submit"
+              class="btn btn-success w-100 py-2"
+              [disabled]="carregando || formLogin.invalid">
+
+              <span
+                *ngIf="carregando"
+                class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              {{ carregando ? 'A autenticar...' : 'Iniciar sessão' }}
+
+            </button>
+
+          </form>
+
+          <!-- Registo -->
+          <div class="text-center mt-4">
+
+            <p class="mb-0">
+              Ainda não tens conta?
+
+              <a routerLink="/registo" class="registo-link">
+                Criar conta
+              </a>
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

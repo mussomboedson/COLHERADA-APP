@@ -1,0 +1,266 @@
+/* =========================================
+COLHERADA - ESTILOS DA PÁGINA HOME
+========================================= */
+
+/* 1. SECÇÃO PRINCIPAL */
+
+.hero-section {
+background-color: #f1f5ef;
+padding: 70px 0;
+overflow: hidden;
+}
+
+.hero-section h1 {
+font-size: 3.2rem;
+line-height: 1.2;
+margin-bottom: 20px;
+}
+
+.hero-section p {
+font-size: 1.1rem;
+color: #666;
+margin-bottom: 28px;
+}
+
+/* 2. IMAGEM PRINCIPAL */
+
+.hero-image-container {
+position: relative;
+padding: 20px;
+}
+
+.hero-image {
+width: 100%;
+height: 420px;
+object-fit: cover;
+border-radius: 25px;
+box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* 3. CARTÃO FLUTUANTE */
+
+.floating-card {
+position: absolute;
+bottom: 0;
+left: 0;
+background-color: white;
+padding: 15px 22px;
+border-radius: 12px;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+/* 4. CAIXA DE PESQUISA */
+
+.search-box {
+background-color: white;
+padding: 10px;
+border-radius: 12px;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.search-box input {
+border: none;
+box-shadow: none;
+outline: none;
+}
+
+.search-box input:focus {
+box-shadow: none;
+}
+
+/* 5. TÍTULOS DAS SECÇÕES */
+
+.section-title {
+margin-bottom: 35px;
+}
+
+.section-title h2 {
+font-size: 2rem;
+margin-bottom: 10px;
+}
+
+.section-title p {
+color: #777;
+}
+
+/* 6. CATEGORIAS */
+
+.category-card {
+display: block;
+background-color: white;
+padding: 25px 15px;
+border-radius: 14px;
+text-align: center;
+border: 1px solid var(--colherada-border);
+transition: all 0.3s ease;
+height: 100%;
+text-decoration: none;
+color: inherit;
+}
+
+.category-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+color: var(--colherada-primary);
+}
+
+.category-card i {
+display: block;
+font-size: 2.2rem;
+color: var(--colherada-primary);
+margin-bottom: 12px;
+}
+
+.category-card h5 {
+font-size: 1rem;
+margin-bottom: 0;
+}
+
+/* 7. IMAGENS DAS RECEITAS */
+
+.recipe-image {
+width: 100%;
+height: 230px;
+object-fit: cover;
+transition: transform 0.4s ease;
+}
+
+/* 8. CARTÕES DAS RECEITAS */
+
+.card-colherada {
+height: 100%;
+border: none;
+border-radius: 16px;
+overflow: hidden;
+background-color: white;
+box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-colherada:hover {
+transform: translateY(-7px);
+box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.card-colherada:hover .recipe-image {
+transform: scale(1.04);
+}
+
+.card-colherada .card-body {
+padding: 20px;
+}
+
+.card-colherada .card-title {
+font-size: 1.15rem;
+line-height: 1.4;
+min-height: 50px;
+}
+
+.card-colherada .card-text {
+font-size: 0.92rem;
+line-height: 1.6;
+}
+
+.card-colherada .card-footer {
+padding: 15px 20px;
+}
+
+/* 9. BOTÕES DAS RECEITAS */
+
+.card-colherada .btn-colherada {
+border-radius: 9px;
+transition: all 0.3s ease;
+}
+
+.card-colherada .btn-colherada:hover {
+transform: translateY(-2px);
+}
+
+/* 10. SECÇÃO SOBRE NÓS */
+
+.about-section {
+background-color: #f1f5ef;
+padding: 70px 0;
+}
+
+.about-section img {
+width: 100%;
+height: 350px;
+object-fit: cover;
+border-radius: 20px;
+}
+
+/* 11. RESPONSIVIDADE */
+
+@media (max-width: 991px) {
+
+.hero-section h1 {
+font-size: 2.6rem;
+}
+
+.hero-image {
+height: 350px;
+}
+
+}
+
+@media (max-width: 768px) {
+
+.hero-section {
+padding: 45px 0;
+}
+
+.hero-section h1 {
+font-size: 2.2rem;
+}
+
+.hero-image-container {
+margin-top: 30px;
+}
+
+.hero-image {
+height: 280px;
+}
+
+.section-title h2 {
+font-size: 1.7rem;
+}
+
+.about-section {
+padding: 45px 0;
+}
+
+.about-section img {
+height: 260px;
+margin-bottom: 25px;
+}
+
+.recipe-image {
+height: 210px;
+}
+
+.card-colherada .card-title {
+min-height: auto;
+}
+
+}
+
+/* 12. ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+.card-colherada,
+.recipe-image,
+.category-card {
+transition: none;
+}
+
+.card-colherada:hover,
+.category-card:hover {
+transform: none;
+}
+
+}

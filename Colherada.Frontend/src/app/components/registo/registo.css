@@ -1,0 +1,81 @@
+/* SECÇÃO DE REGISTO */
+.registo-section {
+  background-color: #f1f5ef;
+  min-height: 80vh;
+  padding: 70px 0;
+  display: flex;
+  align-items: center;
+}
+
+/* CARTÃO */
+.registo-card {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* ÍCONE */
+.registo-icon {
+  font-size: 3rem;
+  color: var(--colherada-primary);
+}
+
+/* TÍTULO */
+.registo-card h2 {
+  color: #263b2b;
+  font-size: 1.8rem;
+}
+
+/* CAMPOS */
+.registo-card .form-label {
+  font-weight: 600;
+  color: #444;
+}
+
+.registo-card .form-control {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid #dce3dc;
+}
+
+.registo-card .form-control:focus {
+  border-color: var(--colherada-primary);
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.12);
+}
+
+/* BOTÃO */
+.registo-card .btn-success {
+  background-color: var(--colherada-primary);
+  border-color: var(--colherada-primary);
+  border-radius: 9px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.registo-card .btn-success:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* LINK PARA LOGIN */
+.login-link {
+  color: var(--colherada-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 576px) {
+  .registo-section {
+    padding: 35px 0;
+  }
+
+  .registo-card {
+    padding: 25px 20px;
+  }
+}

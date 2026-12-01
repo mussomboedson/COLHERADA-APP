@@ -1,0 +1,161 @@
+<section class="registo-section">
+  <div class="container">
+
+    <div class="row justify-content-center">
+
+      <div class="col-12 col-md-8 col-lg-6">
+
+        <div class="registo-card">
+
+          <div class="text-center mb-4">
+
+            <i class="bi bi-person-plus-fill registo-icon"></i>
+
+            <h2 class="fw-bold mt-3">
+              Criar uma conta
+            </h2>
+
+            <p class="text-muted">
+              Junta-te à comunidade COLHERADA.
+            </p>
+
+          </div>
+
+          <!-- Mensagem de sucesso -->
+          <div
+            *ngIf="mensagemSucesso"
+            class="alert alert-success"
+            role="alert">
+
+            {{ mensagemSucesso }}
+
+          </div>
+
+          <!-- Mensagem de erro -->
+          <div
+            *ngIf="mensagemErro"
+            class="alert alert-danger"
+            role="alert">
+
+            {{ mensagemErro }}
+
+          </div>
+
+          <!-- Formulário -->
+          <form (ngSubmit)="registar()" #formRegisto="ngForm">
+
+            <!-- Nome -->
+            <div class="mb-3">
+
+              <label for="nome" class="form-label">
+                Nome completo
+              </label>
+
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                class="form-control"
+                placeholder="Introduza o seu nome"
+                [(ngModel)]="dados.nome"
+                required
+                maxlength="100">
+
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+
+              <label for="email" class="form-label">
+                Endereço de email
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="exemplo@email.com"
+                [(ngModel)]="dados.email"
+                required
+                email>
+
+            </div>
+
+            <!-- Palavra-passe -->
+            <div class="mb-3">
+
+              <label for="palavraPasse" class="form-label">
+                Palavra-passe
+              </label>
+
+              <input
+                type="password"
+                id="palavraPasse"
+                name="palavraPasse"
+                class="form-control"
+                placeholder="Mínimo de 8 caracteres"
+                [(ngModel)]="dados.palavraPasse"
+                required
+                minlength="8">
+
+            </div>
+
+            <!-- Confirmação -->
+            <div class="mb-4">
+
+              <label
+                for="confirmacaoPalavraPasse"
+                class="form-label">
+
+                Confirmar palavra-passe
+
+              </label>
+
+              <input
+                type="password"
+                id="confirmacaoPalavraPasse"
+                name="confirmacaoPalavraPasse"
+                class="form-control"
+                placeholder="Repita a palavra-passe"
+                [(ngModel)]="dados.confirmacaoPalavraPasse"
+                required>
+
+            </div>
+
+            <!-- Botão -->
+            <button
+              type="submit"
+              class="btn btn-success w-100 py-2"
+              [disabled]="carregando || formRegisto.invalid">
+
+              <span
+                *ngIf="carregando"
+                class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              {{ carregando ? 'A registar...' : 'Criar conta' }}
+
+            </button>
+
+          </form>
+
+          <div class="text-center mt-4">
+
+            <p class="mb-0">
+              Já tem uma conta?
+              <a routerLink="/login" class="login-link">
+                Iniciar sessão
+              </a>
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

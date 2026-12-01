@@ -1,0 +1,294 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <!-- CABEÇALHO -->
+      <div class="mb-4">
+        <h2 class="fw-bold">Submeter uma receita</h2>
+        <p class="text-muted">
+          Partilhe os seus conhecimentos culinários com a comunidade COLHERADA.
+        </p>
+      </div>
+
+      <!-- MENSAGENS -->
+      <div *ngIf="carregando" class="alert alert-info">
+        A carregar categorias e ingredientes...
+      </div>
+
+      <div *ngIf="mensagemErro" class="alert alert-danger">
+        {{ mensagemErro }}
+      </div>
+
+      <div *ngIf="mensagemSucesso" class="alert alert-success">
+        {{ mensagemSucesso }}
+      </div>
+
+      <form *ngIf="!carregando" (ngSubmit)="submeterReceita()">
+
+        <!-- INFORMAÇÃO DA RECEITA -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header fw-bold">
+            Informação da receita
+          </div>
+
+          <div class="card-body">
+
+            <div class="mb-3">
+              <label class="form-label">Nome da receita</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="nome"
+                [(ngModel)]="receita.nome"
+                maxlength="100"
+                placeholder="Ex.: Muamba de galinha">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Descrição</label>
+
+              <textarea
+                class="form-control"
+                name="descricao"
+                [(ngModel)]="receita.descricao"
+                rows="3"
+                maxlength="500"
+                placeholder="Descreva brevemente a receita...">
+              </textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">URL da imagem (opcional)</label>
+
+              <input
+                type="url"
+                class="form-control"
+                name="imagemUrl"
+                [(ngModel)]="receita.imagemUrl"
+                placeholder="https://exemplo.com/imagem.jpg">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Duração (minutos)</label>
+
+              <input
+                type="number"
+                class="form-control"
+                name="duracao"
+                [(ngModel)]="receita.duracao"
+                min="1"
+                placeholder="Ex.: 60">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CLASSIFICAÇÃO -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header fw-bold">
+            Classificação
+          </div>
+
+          <div class="card-body">
+
+            <div class="mb-3">
+              <label class="form-label">Categoria</label>
+
+              <select
+                class="form-select"
+                name="categoriaId"
+                [(ngModel)]="receita.categoriaId">
+
+                <option [ngValue]="0">
+                  Seleccione uma categoria
+                </option>
+
+                <option
+                  *ngFor="let categoria of categorias"
+                  [ngValue]="categoria.id">
+                  {{ categoria.nome }}
+                </option>
+
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Dificuldade</label>
+
+              <select
+                class="form-select"
+                name="dificuldade"
+                [(ngModel)]="receita.dificuldade">
+
+                <option [ngValue]="1">Fácil</option>
+                <option [ngValue]="2">Média</option>
+                <option [ngValue]="3">Difícil</option>
+
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- INGREDIENTES -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header fw-bold">
+            Ingredientes
+          </div>
+
+          <div class="card-body">
+
+            <div class="mb-3">
+              <label class="form-label">Ingrediente</label>
+
+              <select
+                class="form-select"
+                name="ingredienteSelecionadoId"
+                [(ngModel)]="ingredienteSelecionadoId">
+
+                <option [ngValue]="0">
+                  Seleccione um ingrediente
+                </option>
+
+                <option
+                  *ngFor="let ingrediente of ingredientesDisponiveis"
+                  [ngValue]="ingrediente.id">
+                  {{ ingrediente.nome }}
+                </option>
+
+              </select>
+            </div>
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Quantidade</label>
+
+                <input
+                  type="number"
+                  class="form-control"
+                  name="quantidadeIngrediente"
+                  [(ngModel)]="quantidadeIngrediente"
+                  min="0.01"
+                  step="0.01">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Unidade de medida</label>
+
+                <select
+                  class="form-select"
+                  name="unidadeIngrediente"
+                  [(ngModel)]="unidadeIngrediente">
+
+                  <option [ngValue]="1">Gramas</option>
+                  <option [ngValue]="2">Quilogramas</option>
+                  <option [ngValue]="3">Mililitros</option>
+                  <option [ngValue]="4">Litros</option>
+                  <option [ngValue]="5">Unidades</option>
+                  <option [ngValue]="6">Colheres de sopa</option>
+                  <option [ngValue]="7">Colheres de chá</option>
+                  <option [ngValue]="8">Chávenas</option>
+
+                </select>
+              </div>
+
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-outline-success"
+              (click)="adicionarIngrediente()">
+
+              <i class="bi bi-plus-circle me-2"></i>
+              Adicionar ingrediente
+
+            </button>
+
+            <hr>
+
+            <h6 class="fw-bold mb-3">
+              Ingredientes adicionados
+            </h6>
+
+            <div
+              *ngIf="receita.ingredientes.length === 0"
+              class="text-muted">
+              Ainda não adicionou ingredientes.
+            </div>
+
+            <ul class="list-group">
+
+              <li
+                *ngFor="let item of receita.ingredientes"
+                class="list-group-item d-flex justify-content-between align-items-center">
+
+                <span>
+                  {{ item.quantidade }}
+                  {{ obterNomeUnidade(item.unidade) }}
+                  de
+                  {{ obterNomeIngrediente(item.ingredienteId) }}
+                </span>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="removerIngrediente(item.ingredienteId)">
+
+                  <i class="bi bi-trash me-1"></i>
+                  Remover
+
+                </button>
+
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+
+        <!-- MODO DE PREPARAÇÃO -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header fw-bold">
+            Modo de preparação
+          </div>
+
+          <div class="card-body">
+
+            <textarea
+              class="form-control"
+              name="modoPreparacao"
+              [(ngModel)]="receita.modoPreparacao"
+              rows="6"
+              maxlength="3000"
+              placeholder="Descreva passo a passo a preparação da receita...">
+            </textarea>
+
+          </div>
+        </div>
+
+        <!-- BOTÃO DE SUBMISSÃO -->
+        <div class="d-flex justify-content-end">
+
+          <button
+            type="submit"
+            class="btn btn-success px-4"
+            [disabled]="submetendo">
+
+            <span
+              *ngIf="submetendo"
+              class="spinner-border spinner-border-sm me-2">
+            </span>
+
+            {{ submetendo ? 'A submeter...' : 'Submeter receita' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

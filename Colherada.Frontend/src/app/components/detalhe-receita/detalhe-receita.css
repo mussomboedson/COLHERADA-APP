@@ -1,0 +1,101 @@
+/* =========================================
+COLHERADA - DETALHE DA RECEITA
+========================================= */
+
+/* 1. IMAGEM PRINCIPAL */
+
+.detalhe-imagem {
+width: 100%;
+height: 420px;
+object-fit: cover;
+border-radius: 18px;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+}
+
+/* 2. CARTÕES DE INFORMAÇÃO */
+
+.card {
+border-radius: 16px;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09) !important;
+}
+
+/* 3. TÍTULOS */
+
+h1 {
+color: #263b2b;
+font-size: 2.5rem;
+}
+
+h3,
+h4 {
+color: #263b2b;
+}
+
+/* 4. INGREDIENTES */
+
+.ingredient-item {
+font-size: 0.95rem;
+line-height: 1.6;
+}
+
+.ingredient-item:last-child {
+border-bottom: none !important;
+}
+
+/* 5. MODO DE PREPARAÇÃO */
+
+.preparacao-texto {
+color: #666;
+font-size: 1rem;
+line-height: 1.9;
+white-space: pre-line;
+}
+
+/* 6. LINKS */
+
+a {
+transition: color 0.3s ease;
+}
+
+a:hover {
+color: #245c35 !important;
+}
+
+/* 7. RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+.detalhe-imagem {
+height: 280px;
+}
+
+h1 {
+font-size: 1.9rem;
+}
+
+h3 {
+font-size: 1.35rem;
+}
+
+}
+
+@media (max-width: 480px) {
+
+.detalhe-imagem {
+height: 230px;
+}
+
+h1 {
+font-size: 1.65rem;
+}
+
+.ingredient-item {
+font-size: 0.88rem;
+}
+
+}

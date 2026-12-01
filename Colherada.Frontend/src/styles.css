@@ -1,0 +1,123 @@
+/* =========================================
+   COLHERADA - ESTILOS GLOBAIS
+   ========================================= */
+
+/* 1. Variáveis de identidade visual */
+
+:root {
+  --colherada-primary: #245c43;
+  --colherada-primary-dark: #19432f;
+  --colherada-secondary: #e98b32;
+  --colherada-background: #f8f8f5;
+  --colherada-white: #ffffff;
+  --colherada-text: #292929;
+  --colherada-muted: #777777;
+  --colherada-border: #e8e8e3;
+}
+
+/* 2. Configurações gerais */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--colherada-background);
+  color: var(--colherada-text);
+  line-height: 1.6;
+}
+
+/* 3. Títulos */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  color: var(--colherada-text);
+}
+
+/* 4. Links */
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 5. Botões principais */
+
+.btn-colherada {
+  background-color: var(--colherada-primary);
+  color: var(--colherada-white);
+  border: none;
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-colherada:hover {
+  background-color: var(--colherada-primary-dark);
+  color: var(--colherada-white);
+}
+
+/* 6. Botões secundários */
+
+.btn-colherada-secondary {
+  background-color: var(--colherada-secondary);
+  color: var(--colherada-white);
+  border: none;
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-colherada-secondary:hover {
+  background-color: #d87820;
+  color: var(--colherada-white);
+}
+
+/* 7. Cartões */
+
+.card-colherada {
+  background-color: var(--colherada-white);
+  border: 1px solid var(--colherada-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-colherada:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 8. Texto secundário */
+
+.text-muted-colherada {
+  color: var(--colherada-muted);
+}
+
+/* 9. Imagens */
+
+img {
+  max-width: 100%;
+}
+
+/* 10. Responsividade */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}

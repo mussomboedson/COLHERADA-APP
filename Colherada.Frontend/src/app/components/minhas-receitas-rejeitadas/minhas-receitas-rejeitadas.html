@@ -1,0 +1,331 @@
+
+<div class="container py-5">
+
+  <div class="mb-4">
+    <h2 class="fw-bold">As minhas receitas rejeitadas</h2>
+
+    <p class="text-muted">
+      Consulte as receitas que foram rejeitadas e os respectivos motivos.
+      Pode corrigir os dados e voltar a submetê-las para validação.
+    </p>
+  </div>
+
+  <div *ngIf="mensagemErro" class="alert alert-danger">
+    {{ mensagemErro }}
+  </div>
+
+  <div *ngIf="mensagemSucesso" class="alert alert-success">
+    {{ mensagemSucesso }}
+  </div>
+
+  <!-- FORMULÁRIO DE EDIÇÃO -->
+
+  <div *ngIf="receitaEmEdicao" class="card shadow-sm mb-4">
+
+    <div class="card-header fw-bold">
+      Corrigir receita rejeitada
+    </div>
+
+    <div class="card-body">
+
+      <div *ngIf="carregandoFormulario" class="alert alert-info">
+        A carregar categorias e ingredientes...
+      </div>
+
+      <form
+        *ngIf="!carregandoFormulario"
+        (ngSubmit)="reenviarReceita()">
+
+        <div class="mb-3">
+          <label class="form-label">Nome da receita</label>
+
+          <input
+            type="text"
+            class="form-control"
+            name="nome"
+            [(ngModel)]="receitaEmEdicao.nome"
+            maxlength="100">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descrição</label>
+
+          <textarea
+            class="form-control"
+            name="descricao"
+            [(ngModel)]="receitaEmEdicao.descricao"
+            rows="3"
+            maxlength="500">
+          </textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">URL da imagem</label>
+
+          <input
+            type="url"
+            class="form-control"
+            name="imagemUrl"
+            [(ngModel)]="receitaEmEdicao.imagemUrl">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Duração (minutos)</label>
+
+          <input
+            type="number"
+            class="form-control"
+            name="duracao"
+            [(ngModel)]="receitaEmEdicao.duracao"
+            min="1">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Categoria</label>
+
+          <select
+            class="form-select"
+            name="categoriaId"
+            [(ngModel)]="receitaEmEdicao.categoriaId">
+
+            <option [ngValue]="0">
+              Seleccione uma categoria
+            </option>
+
+            <option
+              *ngFor="let categoria of categorias"
+              [ngValue]="categoria.id">
+              {{ categoria.nome }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Dificuldade</label>
+
+          <select
+            class="form-select"
+            name="dificuldade"
+            [(ngModel)]="receitaEmEdicao.dificuldade">
+
+            <option [ngValue]="1">Fácil</option>
+            <option [ngValue]="2">Média</option>
+            <option [ngValue]="3">Difícil</option>
+
+          </select>
+        </div>
+
+        <hr>
+
+        <h5 class="fw-bold mb-3">Ingredientes</h5>
+
+        <div class="mb-3">
+          <label class="form-label">Ingrediente</label>
+
+          <select
+            class="form-select"
+            name="ingredienteSelecionadoId"
+            [(ngModel)]="ingredienteSelecionadoId">
+
+            <option [ngValue]="0">
+              Seleccione um ingrediente
+            </option>
+
+            <option
+              *ngFor="let ingrediente of ingredientesDisponiveis"
+              [ngValue]="ingrediente.id">
+              {{ ingrediente.nome }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Quantidade</label>
+
+            <input
+              type="number"
+              class="form-control"
+              name="quantidadeIngrediente"
+              [(ngModel)]="quantidadeIngrediente"
+              min="0.01"
+              step="0.01">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Unidade de medida</label>
+
+            <select
+              class="form-select"
+              name="unidadeIngrediente"
+              [(ngModel)]="unidadeIngrediente">
+
+              <option [ngValue]="1">Gramas</option>
+              <option [ngValue]="2">Quilogramas</option>
+              <option [ngValue]="3">Mililitros</option>
+              <option [ngValue]="4">Litros</option>
+              <option [ngValue]="5">Unidades</option>
+              <option [ngValue]="6">Colheres de sopa</option>
+              <option [ngValue]="7">Colheres de chá</option>
+              <option [ngValue]="8">Chávenas</option>
+
+            </select>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-success mb-3"
+          (click)="adicionarIngrediente()">
+
+          Adicionar ingrediente
+
+        </button>
+
+        <h6 class="fw-bold">Ingredientes adicionados</h6>
+
+        <div
+          *ngIf="receitaEmEdicao.ingredientes.length === 0"
+          class="text-muted mb-3">
+
+          Ainda não adicionou ingredientes.
+
+        </div>
+
+        <ul class="list-group mb-4">
+
+          <li
+            *ngFor="let item of receitaEmEdicao.ingredientes"
+            class="list-group-item d-flex justify-content-between align-items-center">
+
+            <span>
+              {{ item.quantidade }}
+              {{ obterNomeUnidade(item.unidade) }}
+              de
+              {{ obterNomeIngrediente(item.ingredienteId) }}
+            </span>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger"
+              (click)="removerIngrediente(item.ingredienteId)">
+
+              Remover
+
+            </button>
+
+          </li>
+
+        </ul>
+
+        <hr>
+
+        <div class="mb-3">
+          <label class="form-label">Modo de preparação</label>
+
+          <textarea
+            class="form-control"
+            name="modoPreparacao"
+            [(ngModel)]="receitaEmEdicao.modoPreparacao"
+            rows="6"
+            maxlength="3000">
+          </textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="cancelarEdicao()"
+            [disabled]="submetendo">
+
+            Cancelar
+
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-success"
+            [disabled]="submetendo || carregandoFormulario">
+
+            {{ submetendo ? 'A reenviar...' : 'Reenviar para aprovação' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- LISTA DE RECEITAS REJEITADAS -->
+
+  <div *ngIf="carregando" class="alert alert-info">
+    A carregar as suas receitas rejeitadas...
+  </div>
+
+  <div
+    *ngIf="!carregando && receitas.length === 0 && !receitaEmEdicao"
+    class="alert alert-success">
+
+    Não tem receitas rejeitadas.
+
+  </div>
+
+  <div class="row" *ngIf="!carregando && receitas.length > 0">
+
+    <div
+      class="col-md-6 mb-4"
+      *ngFor="let receita of receitas">
+
+      <div class="card h-100 shadow-sm">
+
+        <img
+          *ngIf="receita.imagemUrl"
+          [src]="receita.imagemUrl"
+          class="card-img-top imagem-receita"
+          [alt]="receita.nome">
+
+        <div class="card-body">
+
+          <h5 class="card-title">
+            {{ receita.nome }}
+          </h5>
+
+          <p class="card-text">
+            {{ receita.descricao }}
+          </p>
+
+          <p>
+            <strong>Categoria:</strong>
+            {{ receita.nomeCategoria }}
+          </p>
+
+          <p>
+            <strong>Motivo da rejeição:</strong>
+          </p>
+
+          <div class="alert alert-danger">
+            {{ receita.motivoRejeicao || 'Não foi indicado um motivo.' }}
+          </div>
+
+          <button
+            class="btn btn-primary"
+            (click)="abrirEdicao(receita)">
+
+            Corrigir e reenviar
+
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
